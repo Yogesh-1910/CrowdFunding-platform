@@ -1,0 +1,1611 @@
+/* --- CSS Variables for Theming --- */
+:root {
+  /* ✅ NEW: Amazon Prime Video Blue */
+  --primary-blue: #00a8e1; 
+  --secondary-teal: #00c49a;
+  --dark-bg: #f0f2f5;
+  --light-bg: #ffffff;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --text-dark: #1c2025;
+  --text-light: #6c757d;
+  --border-color: #e9ecef;
+  
+  /* ✅ NEW: Gradients updated with the new blue */
+  --primary-gradient: linear-gradient(90deg, #00a8e1 0%, #00c49a 100%);
+}
+
+/* --- Global Styles --- */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--light-bg); /* Set background to white for this design */
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* --- Header / Navigation Bar --- */
+/* Default header style for all pages EXCEPT the homepage */
+header {
+  background-color: var(--light-bg);
+  box-shadow: var(--card-shadow);
+  /* FIX: Increased right padding further to push buttons more to the left */
+  padding: 1rem 4.5rem 1rem 2rem; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 100;
+}
+
+/* Specific styles for the header ONLY ON THE HOMEPAGE */
+.app-container.homepage header {
+  position: absolute; /* Float on top of the background */
+  top: 0;
+  left: 0;
+  width: 100%; /* Ensure it spans the full screen width */
+  background: transparent; /* Make it see-through */
+  box-shadow: none;
+  box-sizing: border-box; /* Prevents padding from breaking the layout */
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  text-decoration: none;
+}
+
+/* --- NEW: Header Link Hover Animation --- */
+header nav a {
+  position: relative; /* Needed for the pseudo-element */
+  padding: 5px 0; /* Add some padding for the underline */
+}
+
+/* The animated underline */
+header nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary-blue);
+  transform: scaleX(0); /* Start with no width */
+  transform-origin: center;
+  transition: transform 0.3s ease-out;
+}
+
+/* On hover, scale the underline to full width */
+header nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* --- NEW: Logo Hover Effect --- */
+.logo {
+  transition: transform 0.2s ease-in-out;
+}
+.logo:hover {
+    transform: scale(1.05);
+}
+
+/* --- TWEAK: Make the new "Start" button slightly larger --- */
+.hero-cta-buttons .btn {
+    padding: 14px 45px;
+    font-size: 1.1rem;
+}
+
+/* --- Buttons --- */
+.btn {
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.btn-primary {
+  background-color: var(--primary-blue);
+  color: white;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 105, 226, 0.4);
+}
+.btn-secondary {
+  background-color: var(--secondary-teal);
+  color: white;
+}
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 196, 154, 0.4);
+}
+
+/* --- Home Page (Role Selector) --- */
+.home-container {
+  text-align: center;
+  padding: 50px 20px;
+}
+.home-container h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+.home-container h1 span {
+  color: var(--secondary-teal);
+}
+.home-container p {
+  font-size: 1.2rem;
+  color: var(--text-light);
+  max-width: 600px;
+  margin: 0 auto 40px auto;
+}
+.role-selection {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.role-card {
+  background: var(--light-bg);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  width: 350px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+.role-card h2 {
+  font-size: 1.5rem;
+  margin-top: 15px;
+}
+.role-card ul {
+  list-style: none;
+  padding: 0;
+  color: var(--text-light);
+}
+.role-card ul li {
+  margin-bottom: 10px;
+}
+.role-card .btn {
+  width: 100%;
+  margin-top: 20px;
+}
+.investor-card {
+  border-top: 4px solid var(--secondary-teal);
+}
+.creator-card {
+  border-top: 4px solid var(--primary-blue);
+}
+
+/* --- Project Details Page --- */
+.project-image {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+}
+.summary-item:last-child {
+  border-bottom: none;
+}
+.summary-item .label {
+  color: var(--text-light);
+}
+.summary-item .value {
+  font-weight: 600;
+}
+.summary-item .value.highlight {
+  color: var(--secondary-teal);
+  font-size: 1.2rem;
+}
+.investment-calculator h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.stock-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+.stock-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: white;
+}
+.stock-btn.minus { background-color: #ef5350; }
+.stock-btn.plus { background-color: var(--secondary-teal); }
+.stock-count {
+  font-size: 2rem;
+  font-weight: 600;
+  background-color: var(--dark-bg);
+  padding: 10px 30px;
+  border-radius: 8px;
+}
+.total-investment {
+  background-color: #e8f9f6;
+  text-align: center;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+.total-investment .amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--secondary-teal);
+  margin: 0;
+}
+.total-investment .breakdown {
+  color: var(--text-light);
+}
+.investment-terms {
+  background-color: var(--dark-bg);
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+.investment-terms ul {
+  list-style-type: '• ';
+  padding-left: 20px;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+/* --- Forms (Login/Signup) --- */
+.form-container {
+  max-width: 450px;
+  margin: 40px auto;
+  padding: 40px;
+  background-color: var(--light-bg);
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+}
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.form-container input, .form-container select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  background-color: var(--dark-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-dark);
+  box-sizing: border-box;
+}
+.form-container button {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--primary-blue);
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.error {
+    color: #ef5350;
+    margin-bottom: 10px;
+}
+
+/* --- Project Card (For browsing) --- */
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+.project-card {
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  text-decoration: none;
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+}
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+.card-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.card-content {
+  padding: 15px;
+}
+.card-content h4 {
+  margin: 0 0 10px 0;
+}
+/* --- Dashboard Styles --- */
+.dashboard-container {
+  padding-top: 0;
+}
+.dashboard-container h2 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+.dashboard-container p {
+  color: var(--text-light);
+  margin-bottom: 30px;
+}
+
+/* --- Category Filter Buttons --- */
+.category-filters {
+  margin-bottom: 30px;
+  display: flex;
+  gap: 10px;
+}
+.category-filters button {
+  padding: 10px 20px;
+  border: 1px solid var(--border-color);
+  background-color: var(--light-bg);
+  color: var(--text-light);
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.category-filters button:hover {
+  background-color: var(--primary-blue);
+  color: white;
+  border-color: var(--primary-blue);
+}
+.category-filters button.active {
+  background-color: var(--primary-blue);
+  color: white;
+  border-color: var(--primary-blue);
+}
+
+/* --- Create Listing Form --- */
+.create-listing-form {
+  background-color: var(--light-bg);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 40px;
+}
+.create-listing-form h3 {
+  margin-top: 0;
+}
+.create-listing-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 15px;
+}
+.create-listing-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 100px;
+  margin-bottom: 15px;
+}
+.create-listing-form .btn {
+  width: auto;
+  padding: 12px 30px;
+}
+
+/* --- Producer's Project List Section --- */
+.my-projects-section h3 {
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* --- Updated Project Card Styles --- */
+.card-risk {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin: 5px 0;
+}
+.card-funded {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  text-align: right;
+  margin: 5px 0 0 0;
+}
+.funding-bar-card {
+  height: 6px;
+  width: 100%;
+  background-color: #e9ecef;
+  border-radius: 3px;
+  margin-top: 10px;
+}
+.funding-progress-card {
+  height: 100%;
+  background-color: var(--secondary-teal);
+  border-radius: 3px;
+}
+/* --- Portfolio Section Styles --- */
+.portfolio-section {
+  margin-top: 60px; /* Add space above the portfolio */
+}
+
+.portfolio-section h3 {
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.portfolio-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.portfolio-table th {
+  color: var(--text-light);
+  font-weight: 500;
+  padding-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+.portfolio-table td {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 500;
+}
+
+.portfolio-table tr:last-child td {
+  border-bottom: none; /* Remove border from the last row */
+}
+
+
+/* --- Styles for new 'Available Stocks' text on Project Card --- */
+.card-available-stocks {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  background-color: #e8f9f6;
+  padding: 5px 10px;
+  border-radius: 6px;
+  text-align: center;
+  margin: 10px 0;
+}
+.card-available-stocks strong {
+  color: var(--secondary-teal);
+  font-weight: 700;
+}
+/* --- Style for Owned Stocks Summary Item --- */
+.summary-item.owned {
+  background-color: #eef2ff; /* A light, distinct background */
+  border-top: 1px solid var(--border-color);
+  /* Adjust margins and padding to make it fit perfectly */
+  margin-left: -30px;
+  margin-right: -30px;
+  padding-left: 30px;
+  padding-right: 30px;
+  margin-top: -15px;
+  padding-top: 15px;
+}
+.summary-item.owned .label {
+  color: var(--primary-blue);
+  font-weight: 600;
+}
+.summary-item.owned .value {
+  color: var(--primary-blue);
+  font-weight: 700;
+}
+/* --- Style for Invested Amount Summary Item --- */
+.summary-item.invested {
+  background-color: #e8f9f6; /* A light, distinct teal background */
+  border-top: 1px solid var(--border-color);
+  margin-left: -30px;
+  margin-right: -30px;
+  padding-left: 30px;
+  padding-right: 30px;
+  margin-top: -15px;
+  padding-top: 15px;
+}
+.summary-item.invested .label {
+  color: var(--secondary-teal);
+  font-weight: 600;
+}
+.summary-item.invested .value {
+  color: var(--secondary-teal);
+  font-weight: 700;
+}
+/* --- Styles for Card Action Buttons (Edit/Remove) --- */
+.card-actions {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 10px;
+}
+.card-actions button {
+  flex-grow: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.btn-edit:hover {
+  background-color: var(--primary-blue);
+  color: white;
+  border-color: var(--primary-blue);
+}
+.btn-remove:hover {
+  background-color: #ef5350; /* Red for remove */
+  color: white;
+  border-color: #ef5350;
+}
+
+/* --- Styles for Form Action Buttons --- */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+.btn-cancel {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    font-weight: 500;
+}
+.btn-cancel:hover {
+    color: var(--text-dark);
+}
+/* --- Header Profile Picture --- */
+.header-pfp {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    border: 2px solid var(--border-color);
+}
+header nav {
+    display: flex;
+    align-items: center;
+}
+.user-welcome {
+    margin-right: 20px;
+    font-weight: 500;
+}
+
+/* --- Profile Page Styles --- */
+.profile-container {
+    max-width: 800px;
+}
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.profile-pfp {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: var(--card-shadow);
+}
+.profile-card {
+    background-color: var(--light-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+.success-message {
+    padding: 15px;
+    background-color: #e8f9f6;
+    color: var(--secondary-teal);
+    border-left: 4px solid var(--secondary-teal);
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+.profile-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+.btn-danger {
+    background-color: #ef5350;
+    color: white;
+}
+.btn-danger:hover {
+    background-color: #d32f2f;
+}
+/* --- NEW: Professional Header Navigation Bar Styling --- */
+
+/* Use Flexbox to align and space out all nav items */
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* This one property adds perfect space between all items */
+}
+
+/* Remove old margins now that we are using gap */
+header nav a, .user-welcome, .header-pfp {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Style the Welcome message */
+.user-welcome {
+    font-weight: 500;
+    color: var(--text-dark); /* Make text slightly darker than links */
+    white-space: nowrap; /* Prevent name from wrapping on smaller screens */
+}
+
+/* Make the Logout button look and behave exactly like the other links */
+.logout-button {
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.logout-button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary-blue);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease-out;
+}
+.logout-button:hover::after {
+    transform: scaleX(1);
+}
+
+/* Adjust the padding for the Sign Up button in the header */
+header .btn-primary {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+}
+/* --- NEW: Attractive Header Link & Button Styling --- */
+
+/* First, reset the logout button to its most basic form */
+header nav .logout-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  font-family: 'Poppins', sans-serif; /* Ensure it uses the project font */
+}
+
+header nav a {
+  text-decoration: none;
+}
+
+header nav a::after,
+header nav .logout-button::after {
+  display: none; /* Turn off the old, general rule */
+}
+
+header nav a {
+  font-weight: 600; /* This matches the font-weight of the .btn class */
+}
+
+/* This ensures the rule is also applied on the homepage where links are white */
+.app-container.homepage header nav a {
+    font-weight: 600;
+}
+
+/* Now, apply the underline ONLY to nav links that are NOT styled as a button */
+header nav a:not(.btn-primary)::after,
+header nav .logout-button::after {
+  display: block; /* Turn it back on for the specific links */
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary-blue);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease-out;
+}
+
+/* Apply the hover effect only to the non-button links */
+header nav a:not(.btn-primary):hover::after,
+header nav .logout-button:hover::after {
+  transform: scaleX(1);
+}
+
+/* Homepage-specific override for the white underline */
+.app-container.homepage header nav a:not(.btn-primary)::after,
+.app-container.homepage header nav .logout-button::after {
+    background-color: white;
+}
+
+.app-container.homepage header nav a::after,
+.app-container.homepage header nav .logout-button::after {
+    background-color: white; /* Make the underline white */
+}
+
+.app-container.homepage header .btn-primary {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+}
+.app-container.homepage header .btn-primary:hover {
+    background-color: white;
+    color: var(--primary-blue);
+}
+
+.hero-container {
+  max-width: 800px;
+  margin: 80px auto;
+  text-align: center;
+  padding: 0 20px;
+}
+.main-headline {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.main-headline .text-blue {
+  color: var(--primary-blue);
+}
+.main-headline .text-teal {
+  color: var(--secondary-teal);
+}
+.main-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-light);
+  max-width: 600px;
+  margin: 0 auto 40px auto;
+}
+
+/* --- NEW: Gradient Button --- */
+.btn-gradient {
+  display: inline-block;
+  padding: 18px 60px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(90deg, var(--primary-blue) 0%, var(--secondary-teal) 100%);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 10px 20px rgba(74, 105, 226, 0.2);
+  transition: all 0.3s ease;
+}
+.btn-gradient:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(0, 196, 154, 0.25);
+}
+
+/* --- NEW: Sub-links --- */
+.sub-links {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.sub-link-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.sub-link-item:hover {
+  color: var(--text-dark);
+}
+.sub-link-item svg {
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+  border-radius: 6px;
+}
+/* Style the icons with different background colors */
+.sub-link-item:nth-child(1) svg {
+  background-color: #e9ecff;
+  color: var(--primary-blue);
+}
+.sub-link-item:nth-child(2) svg {
+  background-color: #e8f9f6;
+  color: var(--secondary-teal);
+}
+/* --- NEW: Animated Background Hero Section --- */
+
+/* This is the main container that holds both the background and the content */
+.hero-section-with-background {
+  position: relative; /* Establishes a positioning context for children */
+  width: 100%;
+  height: 90vh; /* Make it take up most of the viewport height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Hide parts of images that might stick out */
+  color: white; /* All text inside will be white */
+}
+
+/* This container holds all the cycling images */
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* Place it behind the content */
+}
+
+/* Individual background image styling */
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Cover the entire area without stretching */
+  opacity: 0; /* Hidden by default */
+  transform: scale(1.1); /* Start slightly zoomed in for a subtle effect */
+  transition: opacity 1.5s ease-in-out, transform 5s ease-in-out; /* Smooth transitions for opacity and scale */
+}
+
+/* The active image becomes visible and slightly zooms out */
+.background-image.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* The dark overlay sits on top of the image but below the text */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(10, 20, 40, 0.6); /* Semi-transparent dark blue overlay */
+  z-index: 2;
+}
+
+/* The hero content sits on top of everything */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+}
+
+/* Ensure the sub-links are visible against the dark background */
+.hero-section-with-background .sub-link-item {
+    color: rgba(255, 255, 255, 0.8);
+}
+.hero-section-with-background .sub-link-item:hover {
+    color: white;
+}
+.hero-section-with-background .sub-link-item svg {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+/* --- NEW: Full Screen Homepage Layout --- */
+
+/* On the homepage, the main content area has no extra padding */
+.app-container.homepage main {
+  padding: 0;
+}
+
+/* On ALL OTHER pages, add padding to the top so content isn't hidden under the header */
+.app-container:not(.homepage) main {
+  padding-top: 80px; /* Adjust this value to match your header's height */
+}
+
+/* Make header transparent and float on top ON HOMEPAGE ONLY */
+.app-container.homepage header {
+  position: absolute;
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  z-index: 10;
+  top: 0;
+  left: 0;
+}
+
+/* Make header text white ON HOMEPAGE ONLY for visibility */
+.app-container.homepage .logo,
+.app-container.homepage header nav a,
+.app-container.homepage header nav .user-welcome,
+.app-container.homepage header nav .logout-button {
+  color: white;
+}
+
+/* Make the animated underline white ON HOMEPAGE ONLY */
+.app-container.homepage header nav a::after,
+.app-container.homepage header nav .logout-button::after {
+    background-color: white;
+}
+
+/* Make the 'Sign Up' button have a white border ON HOMEPAGE ONLY */
+.app-container.homepage header .btn-primary {
+    background-color: transparent;
+    border: 2px solid white;
+}
+.app-container.homepage header .btn-primary:hover {
+    background-color: white;
+    color: var(--primary-blue);
+}
+
+/* Force the hero section to be exactly the height of the screen */
+.hero-section-with-background {
+  height: 100vh; /* This is the key property for full-screen height */
+  width: 100%;
+}
+/* --- NEW: Full Bleed Layout & Scrollbar Fix --- */
+html, body {
+    overflow-x: hidden; /* Prevent horizontal scrollbars everywhere */
+}
+
+/* On the homepage, hide any potential vertical scrollbar */
+.app-container.homepage {
+    height: 100vh;
+    overflow-y: hidden;
+}
+
+/* --- NEW: Larger Logo on Homepage --- */
+.app-container.homepage .logo {
+  font-size: 2rem; /* Increased font size */
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); /* Add shadow for better readability */
+}
+
+/* --- NEW: Cinematic Background Image Effect (Ken Burns) --- */
+
+/* Remove the old background image styles related to the slider */
+.background-image.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Replace them with a single, animated style */
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* This ensures it fills the screen without distortion */
+  object-position: center; /* Keeps the center of the image focused */
+  animation: kenburns 30s ease-in-out infinite; /* Apply a slow, 30-second animation loop */
+}
+
+/* The animation definition for the slow zoom effect */
+@keyframes kenburns {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15); /* Zoom in slowly */
+  }
+  100% {
+    transform: scale(1); /* Zoom back out slowly */
+  }
+}
+
+/* Tweak the overlay to be a bit darker for better text contrast */
+.hero-overlay {
+  background-color: rgba(10, 20, 40, 0.65);
+}
+/* --- NEW: Glassmorphism Card for Auth Forms --- */
+.glass-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.1); /* Semi-transparent background */
+  backdrop-filter: blur(15px); /* The frosted glass effect */
+  -webkit-backdrop-filter: blur(15px); /* For Safari */
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  z-index: 5; /* Ensure it's above the background */
+}
+
+/* --- Styles for Form Elements inside the Glass Card --- */
+.glass-card h2 {
+  color: white;
+  text-align: center;
+  margin-bottom: 25px;
+}
+.glass-card label {
+    color: rgba(255, 255, 255, 0.8);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.glass-card select option {
+  color: black; /* Sets the text color of the dropdown items to black */
+}
+
+.glass-card input,
+.glass-card select {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+/* Style placeholder text */
+.glass-card input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+.glass-card button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--primary-gradient);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.glass-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.glass-card p {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 20px;
+}
+.glass-card a {
+    color: white;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Remove old form container styles to avoid conflicts */
+.form-container { display: none; }
+
+.app-container.full-screen-layout main {
+  padding: 0;
+}
+
+/* On ALL OTHER pages, add padding to the top so content isn't hidden under the header */
+.app-container:not(.full-screen-layout) main {
+  padding-top: 80px;
+}
+
+/* Make header transparent and float on top ON FULL-SCREEN PAGES ONLY */
+.app-container.full-screen-layout header {
+  position: absolute;
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  z-index: 10;
+  top: 0;
+  left: 0;
+
+  /* --- FIX: ADDED THESE LINES TO THE CORRECT RULE --- */
+  box-sizing: border-box; /* Ensures padding is calculated correctly */
+  padding: 1rem 4.5rem 1rem 2rem; /* Pushes the right-side content to the left */
+}
+
+/* Make header text white ON FULL-SCREEN PAGES ONLY for visibility */
+.app-container.full-screen-layout .logo,
+.app-container.full-screen-layout header nav a,
+.app-container.full-screen-layout header nav .user-welcome,
+.app-container.full-screen-layout header nav .logout-button {
+  color: white;
+}
+
+/* Make the animated underline white ON FULL-SCREEN PAGES ONLY */
+.app-container.full-screen-layout header nav a:not(.btn-primary)::after,
+.app-container.full-screen-layout header nav .logout-button::after {
+    background-color: white;
+}
+
+/* Make the 'Sign Up' button have a white border ON FULL-SCREEN PAGES ONLY */
+.app-container.full-screen-layout header .btn-primary {
+    background-color: transparent;
+    border: 2px solid white;
+}
+.app-container.full-screen-layout header .btn-primary:hover {
+    background-color: white;
+    color: var(--primary-blue);
+}
+
+/* --- TWEAK: Gradient button inside the glass card --- */
+.glass-card .btn-gradient {
+    width: 100%; /* Make the button full-width inside the form */
+    padding: 14px; /* Adjust padding to match the input fields */
+}
+
+/* Remove old conflicting styles to be safe */
+.app-container.homepage {
+    display: none;
+}
+/* --- NEW: Polished Producer Form Styles --- */
+
+/* Style for the main form container */
+.create-listing-form {
+  background-color: var(--light-bg);
+  padding: 30px 40px; /* More horizontal padding */
+  border-radius: 16px; /* A more pronounced curve */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+  border: 1px solid var(--border-color);
+  margin-bottom: 40px;
+}
+
+.create-listing-form h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+/* A wrapper for a label and its input */
+.form-group {
+  margin-bottom: 15px; /* Add spacing between rows */
+}
+
+/* Style for the labels */
+.form-group label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+/* Style for all input fields */
+.create-listing-form input,
+.create-listing-form select,
+.create-listing-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #d0d5dd; /* A subtle grey border */
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Add a professional focus effect */
+/* Add a professional focus effect */
+.create-listing-form input:focus,
+.create-listing-form select:focus,
+.create-listing-form textarea:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  /* ✅ NEW: Box shadow updated to match Prime Video blue */
+  box-shadow: 0 0 0 3px rgba(0, 168, 225, 0.15);
+}
+
+.create-listing-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Style the main action button */
+.create-listing-form .form-actions {
+  margin-top: 10px;
+}
+/* --- NEW: Dark Theme for Dashboards --- */
+
+/* 1. Set a dark background for the entire page when on a dashboard */
+/* We target the main app container for pages that are NOT the full-screen layout */
+.app-container:not(.full-screen-layout) {
+  background-color: #121212;
+   min-height: 100vh; /* A modern, very dark grey */
+}
+
+/* 2. Make the text on the dashboards white for readability */
+.app-container:not(.full-screen-layout) .dashboard-container h2,
+.app-container:not(.full-screen-layout) .dashboard-container p,
+.app-container:not(.full-screen-layout) .my-projects-section h3,
+.app-container:not(.full-screen-layout) .portfolio-section h3 {
+    color: #ffffff;
+}
+
+/* 3. Give the form and project cards a slightly lighter "dark mode" background */
+.app-container:not(.full-screen-layout) .create-listing-form,
+.app-container:not(.full-screen-layout) .project-card,
+.app-container:not(.full-screen-layout) .portfolio-section {
+    background-color: #1e1e1e;
+    border-color: #333; /* Use a darker border */
+}
+
+/* 4. Adjust text colors inside the dark cards */
+.app-container:not(.full-screen-layout) .create-listing-form h3,
+.app-container:not(.full-screen-layout) .project-card h4,
+.app-container:not(.full-screen-layout) .portfolio-table th,
+.app-container:not(.full-screen-layout) .portfolio-table td {
+    color: #ffffff;
+}
+
+.app-container:not(.full-screen-layout) .card-risk,
+.app-container:not(.full-screen-layout) .card-funded {
+    color: #a0a0a0; /* A lighter grey for secondary text */
+}
+
+/* 5. Style form elements for the dark theme */
+.app-container:not(.full-screen-layout) .form-group label {
+    color: #f0f0f0;
+}
+.app-container:not(.full-screen-layout) .create-listing-form input,
+.app-container:not(.full-screen-layout) .create-listing-form select,
+.app-container:not(.full-screen-layout) .create-listing-form textarea {
+    background-color: #2c2c2c;
+    border-color: #444;
+    color: #ffffff;
+}
+.app-container:not(.full-screen-layout) .create-listing-form input:focus,
+.app-container:not(.full-screen-layout) .create-listing-form select:focus,
+.app-container:not(.full-screen-layout) .create-listing-form textarea:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(74, 105, 226, 0.25);
+}
+
+/* 6. Style the category filter buttons for the dark theme */
+.app-container:not(.full-screen-layout) .category-filters button {
+    background-color: #2c2c2c;
+    border-color: #444;
+    color: #f0f0f0;
+}
+.app-container:not(.full-screen-layout) .category-filters button:hover,
+.app-container:not(.full-screen-layout) .category-filters button.active {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+}
+.app-container:not(.full-screen-layout) header {
+  background-color: #1e1e1e; /* Match the dark card background */
+  box-shadow: none; /* Remove the light-theme shadow */
+  border-bottom: 1px solid #333; /* Add a subtle separator line */
+}
+
+/* 2. Change the logo color to white on dark dashboards */
+.app-container:not(.full-screen-layout) header .logo {
+  color: #ffffff;
+}
+
+/* 3. Change the navigation link colors to a light grey on dark dashboards */
+.app-container:not(.full-screen-layout) header nav a,
+.app-container:not(.full-screen-layout) header nav .logout-button,
+.app-container:not(.full-screen-layout) header nav .user-welcome {
+  color: #d1d1d1; /* A softer white for better readability */
+}
+
+/* 4. Make the hover underline effect match the brand's primary blue color */
+.app-container:not(.full-screen-layout) header nav a::after,
+.app-container:not(.full-screen-layout) header nav .logout-button::after {
+  background-color: var(--primary-blue);
+}
+/* --- NEW: Polished Dark Theme Portfolio Table --- */
+
+/* Target the portfolio section only within the dark theme */
+.app-container:not(.full-screen-layout) .portfolio-section {
+    background-color: #1e1e1e; /* Match the card background */
+    padding: 30px 40px;
+    border-radius: 16px;
+    margin-top: 60px;
+    border: 1px solid #333;
+}
+
+/* Style the "My Portfolio" title */
+.app-container:not(.full-screen-layout) .portfolio-section h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-top: 0;
+    padding-bottom: 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #444; /* Clean separator line */
+}
+
+/* Style the table headers (Project Title, etc.) */
+.app-container:not(.full-screen-layout) .portfolio-table th {
+    color: #a0a0a0; /* Lighter grey for headers */
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase; /* Professional touch */
+    letter-spacing: 0.5px;
+    padding: 15px 0;
+    border-bottom: 1px solid #444;
+}
+
+/* Style the table data cells (Project names, numbers) */
+.app-container:not(.full-screen-layout) .portfolio-table td {
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 20px 0;
+    border-bottom: 1px solid #333; /* Fainter line for data rows */
+}
+
+/* Remove the bottom border from the very last row for a clean finish */
+.app-container:not(.full-screen-layout) .portfolio-table tr:last-child td {
+    border-bottom: none;
+}
+/* --- NEW: Dark Theme for Project Details Page --- */
+
+/* Style the two main cards on the page */
+.app-container:not(.full-screen-layout) .project-details-left,
+.app-container:not(.full-screen-layout) .project-details-right {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+}
+
+/* Update text colors inside the cards */
+.app-container:not(.full-screen-layout) .project-details-left h3,
+.app-container:not(.full-screen-layout) .project-details-right h2,
+.app-container:not(.full-screen-layout) .investment-terms h4 {
+    color: #ffffff;
+}
+
+.app-container:not(.full-screen-layout) .summary-item .label,
+.app-container:not(.full-screen-layout) .project-details-right p,
+.app-container:not(.full-screen-layout) .investment-terms ul {
+    color: #a0a0a0;
+}
+
+.app-container:not(.full-screen-layout) .summary-item .value {
+    color: #ffffff;
+}
+
+/* Style the highlighted summary items */
+.app-container:not(.full-screen-layout) .summary-item.owned {
+    background-color: rgba(74, 105, 226, 0.1); /* Faint blue background */
+}
+.app-container:not(.full-screen-layout) .summary-item.invested {
+    background-color: rgba(0, 196, 154, 0.1); /* Faint teal background */
+}
+
+
+/* --- NEW: Dark Theme for Profile Page --- */
+
+/* Style the main profile card that holds the form */
+.app-container:not(.full-screen-layout) .profile-card {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+}
+
+/* Update text colors for headers and labels */
+.app-container:not(.full-screen-layout) .profile-header h2,
+.app-container:not(.full-screen-layout) .profile-card h3,
+.app-container:not(.full-screen-layout) .form-group label {
+    color: #ffffff;
+}
+
+.app-container:not(.full-screen-layout) .profile-header p {
+    color: #a0a0a0;
+}
+
+.app-container:not(.full-screen-layout) .wallet-balance {
+    color: var(--secondary-teal);
+    font-weight: 600;
+}
+
+/* Style the form inputs for the dark theme */
+.app-container:not(.full-screen-layout) .profile-card input,
+.app-container:not(.full-screen-layout) .profile-card textarea {
+    background-color: #2c2c2c;
+    border-color: #444;
+    color: #ffffff;
+}
+
+.app-container:not(.full-screen-layout) .profile-card input:focus,
+.app-container:not(.full-screen-layout) .profile-card textarea:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(74, 105, 226, 0.25);
+}
+/* --- NEW: Investment Calculator Text Visibility Fix --- */
+
+/* 1. Target the light-colored boxes inside the dark-themed investment calculator */
+.app-container:not(.full-screen-layout) .total-investment,
+.app-container:not(.full-screen-layout) .investment-terms {
+    background-color: #f0f2f5; /* A light grey background */
+}
+
+/* 2. Make the text inside those specific boxes dark for high contrast and readability */
+.app-container:not(.full-screen-layout) .total-investment p,
+.app-container:not(.full-screen-layout) .total-investment .breakdown,
+.app-container:not(.full-screen-layout) .investment-terms h4,
+.app-container:not(.full-screen-layout) .investment-terms ul {
+    color: var(--text-dark); /* Use the main dark text color */
+}
+
+/* 3. Keep the main dollar amount in the brand's teal color */
+.app-container:not(.full-screen-layout) .total-investment .amount {
+    color: var(--secondary-teal);
+}
+
+
+/* --- NEW: Professional Profile Page Form Inputs --- */
+
+/* 4. Increase font size and padding for a more professional look */
+.app-container:not(.full-screen-layout) .profile-card input,
+.app-container:not(.full-screen-layout) .profile-card textarea {
+    font-size: 1rem; /* Slightly larger font */
+    padding: 14px 16px; /* More vertical and horizontal padding */
+    border-radius: 8px; /* A softer curve */
+}
+
+/* --- NEW: Professional Producer Project Details View --- */
+
+/* 1. Target the main container ONLY in the producer view */
+.app-container:not(.full-screen-layout) .project-details-container.producer-view {
+  justify-content: center; /* This is the key property to center the card */
+  padding-top: 40px; /* Add some space from the top */
+}
+
+/* 2. Style the single card to look more prominent */
+.app-container:not(.full-screen-layout) .project-details-container.producer-view .project-details-left {
+  flex-grow: 0; /* Prevent the card from stretching */
+  width: 100%;
+  max-width: 550px; /* Give it a defined, centered width */
+  border: 1px solid #444; /* Add a more visible border */
+}
+
+/* --- NEW: Polished Producer Project Card Design --- */
+
+/* 1. Add a subtle glow/border to the entire card on hover */
+.app-container:not(.full-screen-layout) .project-card:hover {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 15px rgba(0, 168, 225, 0.2);
+}
+
+/* 2. Style the title to be bolder and more prominent */
+.app-container:not(.full-screen-layout) .project-card h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* 3. Style the "stocks available" lozenge */
+.card-available-stocks {
+  display: inline-block; /* Allow it to have padding and border-radius */
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--secondary-teal); /* Use the brand's teal color */
+  background-color: rgba(0, 196, 154, 0.1); /* Faint teal background */
+  padding: 6px 12px;
+  border-radius: 20px; /* Make it a pill shape */
+  margin: 10px 0;
+  border: 1px solid rgba(0, 196, 154, 0.2);
+}
+
+/* Remove the old, plain strong tag style */
+.card-available-stocks strong {
+    color: inherit;
+    font-weight: inherit;
+}
+
+/* 4. Style the Edit/Remove buttons for a cleaner look */
+.app-container:not(.full-screen-layout) .btn-edit,
+.app-container:not(.full-screen-layout) .btn-remove {
+    background-color: #2c2c2c;
+    border-color: #444;
+    color: #d1d1d1;
+    font-weight: 600;
+}
+
+.app-container:not(.full-screen-layout) .btn-edit:hover {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+}
+.app-container:not(.full-screen-layout) .btn-remove:hover {
+    background-color: #ef5350;
+    border-color: #ef5350;
+    color: white;
+}
+/* --- NEW & DEFINITIVE: Project Details Page Layout --- */
+
+.project-details-container {
+  display: flex;
+  justify-content: center; /* Center content by default */
+  gap: 30px;
+  align-items: flex-start;
+  padding: 40px 20px; /* Add some vertical padding */
+}
+
+/* Base styles for BOTH cards (left and right) */
+.project-details-left,
+.project-details-right {
+  width: 100%;
+  max-width: 550px; /* Set a max-width for consistency */
+  flex-shrink: 0; /* Prevent cards from shrinking */
+}
+
+/* Card styles for the default (light) theme */
+.project-details-left,
+.project-details-right {
+    background: var(--light-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+/* ... existing light theme styles for summary items, etc. ... */
+
+
+/* --- Dark Theme Overrides for Project Details Page --- */
+
+/* Style the cards for the dark theme */
+.app-container:not(.full-screen-layout) .project-details-left,
+.app-container:not(.full-screen-layout) .project-details-right {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+}
+
+/* --- NEW: Dark Theme Wallet UI Fix --- */
+
+/* Make the "Current Balance" text white and bold */
+.app-container:not(.full-screen-layout) .profile-header-info h4 {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Keep the green color for the balance amount itself */
+.app-container:not(.full-screen-layout) .profile-header-info .wallet-balance {
+    color: var(--secondary-teal);
+}
+
+/* --- NEW: Style for Funds Raised on Producer Project Card --- */
+
+.app-container:not(.full-screen-layout) .card-funds-raised {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #2c2c2c; /* A slightly lighter dark grey */
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+    text-align: center;
+    border: 1px solid #444;
+}
+
+.app-container:not(.full-screen-layout) .card-funds-raised strong {
+    color: var(--secondary-teal); /* Highlight the number in green */
+    font-weight: 600;
+}
+
+/* ... all other existing dark theme styles for the project details page ... */
